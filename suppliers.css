@@ -1,0 +1,363 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Segoe UI", Arial, sans-serif;
+}
+
+body {
+    background: #f1f5f9;
+    color: #1e293b;
+    min-height: 100vh;
+    padding: 30px;
+}
+
+/* =========================
+   MAIN CONTAINER
+========================= */
+
+.container {
+    width: 100%;
+    max-width: 1450px;
+    margin: auto;
+}
+
+/* =========================
+   MAIN CARD
+========================= */
+
+.box {
+    background: #ffffff;
+    padding: 30px;
+    border-radius: 16px;
+
+    box-shadow: 0 4px 18px rgba(15, 23, 42, 0.07);
+}
+
+/* =========================
+   PAGE HEADER
+========================= */
+
+.page-header {
+    margin-bottom: 25px;
+}
+
+.page-header h1 {
+    color: #0f172a;
+    font-size: 30px;
+    font-weight: 700;
+    margin-bottom: 6px;
+}
+
+.page-header p {
+    color: #64748b;
+    font-size: 15px;
+}
+
+/* =========================
+   TOP BAR
+========================= */
+
+.top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    gap: 20px;
+
+    background: #f8fafc;
+
+    padding: 16px;
+
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+
+    margin-bottom: 22px;
+}
+
+/* =========================
+   SEARCH FORM
+========================= */
+
+.top form {
+    display: flex;
+    gap: 10px;
+
+    width: 100%;
+    max-width: 600px;
+}
+
+.top input {
+    width: 100%;
+
+    height: 44px;
+
+    padding: 0 15px;
+
+    border: 1px solid #cbd5e1;
+    border-radius: 9px;
+
+    outline: none;
+
+    background: #ffffff;
+
+    color: #1e293b;
+
+    font-size: 14px;
+
+    transition: 0.2s;
+}
+
+.top input::placeholder {
+    color: #94a3b8;
+}
+
+.top input:focus {
+    border-color: #2563eb;
+
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+}
+
+/* =========================
+   SEARCH BUTTON
+========================= */
+
+.top form button {
+    height: 44px;
+
+    padding: 0 22px;
+
+    background: #2563eb;
+
+    color: white;
+
+    border: none;
+
+    border-radius: 9px;
+
+    font-size: 14px;
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition: 0.2s;
+}
+
+.top form button:hover {
+    background: #1d4ed8;
+    transform: translateY(-1px);
+}
+
+/* =========================
+   ADD SUPPLIER
+========================= */
+
+.top > a {
+    text-decoration: none;
+}
+
+.top > a button {
+    height: 44px;
+
+    padding: 0 20px;
+
+    background: #16a34a;
+
+    color: white;
+
+    border: none;
+
+    border-radius: 9px;
+
+    font-size: 14px;
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition: 0.2s;
+}
+
+.top > a button:hover {
+    background: #15803d;
+    transform: translateY(-1px);
+}
+
+/* =========================
+   TABLE WRAPPER
+========================= */
+
+.box {
+    overflow-x: auto;
+}
+
+/* =========================
+   TABLE
+========================= */
+
+table {
+    width: 100%;
+
+    border-collapse: separate;
+    border-spacing: 0;
+
+    background: #ffffff;
+
+    border: 1px solid #e2e8f0;
+
+    border-radius: 12px;
+
+    overflow: hidden;
+
+    min-width: 900px;
+}
+
+/* =========================
+   TABLE HEADER
+========================= */
+
+th {
+    background: #0f172a;
+
+    color: #ffffff;
+
+    padding: 16px;
+
+    text-align: left;
+
+    font-size: 13px;
+    font-weight: 600;
+
+    white-space: nowrap;
+}
+
+/* =========================
+   TABLE BODY
+========================= */
+
+td {
+    padding: 16px;
+
+    border-bottom: 1px solid #e2e8f0;
+
+    color: #475569;
+
+    font-size: 14px;
+
+    vertical-align: middle;
+}
+
+/* Supplier ID */
+
+td:first-child {
+    color: #64748b;
+    font-weight: 600;
+}
+
+/* Supplier Name */
+
+td:nth-child(2) {
+    color: #0f172a;
+    font-weight: 600;
+}
+
+/* Email */
+
+td:nth-child(4) {
+    color: #2563eb;
+}
+
+/* Address */
+
+td:nth-child(5) {
+    color: #64748b;
+    max-width: 300px;
+}
+
+/* =========================
+   PRODUCT COUNT
+========================= */
+
+td:last-child {
+    color: #1d4ed8;
+    font-weight: 700;
+}
+
+/* =========================
+   ROW HOVER
+========================= */
+
+tbody tr {
+    transition: 0.15s;
+}
+
+tbody tr:hover {
+    background: #f8fafc;
+}
+
+/* =========================
+   LAST ROW
+========================= */
+
+tbody tr:last-child td {
+    border-bottom: none;
+}
+
+/* =========================
+   MOBILE
+========================= */
+
+@media (max-width: 900px) {
+
+    body {
+        padding: 18px;
+    }
+
+    .box {
+        padding: 20px;
+    }
+
+    .top {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .top form {
+        max-width: none;
+    }
+
+    .top > a button {
+        width: 100%;
+    }
+
+    table {
+        min-width: 900px;
+    }
+}
+
+/* =========================
+   SMALL MOBILE
+========================= */
+
+@media (max-width: 600px) {
+
+    body {
+        padding: 12px;
+    }
+
+    .box {
+        padding: 15px;
+        border-radius: 12px;
+    }
+
+    .page-header h1 {
+        font-size: 25px;
+    }
+
+    .top form {
+        flex-direction: column;
+    }
+
+    .top form button {
+        width: 100%;
+    }
+}

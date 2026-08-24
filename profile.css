@@ -1,0 +1,284 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f4f6f9;
+    color: #1f2937;
+}
+
+
+/* =========================
+   MAIN CONTAINER
+   ========================= */
+
+.container {
+    width: 90%;
+    max-width: 900px;
+    margin: 40px auto;
+}
+
+
+/* =========================
+   HEADER
+   ========================= */
+
+.header {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.header h1 {
+    font-size: 28px;
+    margin-bottom: 5px;
+}
+
+.header p {
+    color: #6b7280;
+    font-size: 14px;
+}
+
+.back-btn {
+    width: 42px;
+    height: 42px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: white;
+    color: #1e3a8a;
+
+    text-decoration: none;
+    border-radius: 8px;
+
+    font-size: 25px;
+
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.back-btn:hover {
+    background: #1e3a8a;
+    color: white;
+}
+
+
+/* =========================
+   PROFILE CARD
+   ========================= */
+
+.profile-card {
+    background: white;
+    border-radius: 12px;
+    padding: 30px;
+
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.08);
+}
+
+
+/* =========================
+   PROFILE TOP
+   ========================= */
+
+.profile-top {
+    text-align: center;
+    padding-bottom: 25px;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+
+.profile-photo,
+.no-photo {
+    width: 110px;
+    height: 110px;
+
+    border-radius: 50%;
+
+    margin: 0 auto 15px;
+
+    object-fit: cover;
+}
+
+
+/* If there is no picture */
+
+.no-photo {
+    background: #e5e7eb;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    color: #6b7280;
+
+    font-size: 14px;
+}
+
+
+.profile-top h2 {
+    font-size: 24px;
+    margin-bottom: 6px;
+}
+
+
+.post {
+    color: #1e3a8a;
+    font-weight: bold;
+}
+
+
+/* =========================
+   SECTIONS
+   ========================= */
+
+.section {
+    margin-top: 30px;
+}
+
+.section h3 {
+    font-size: 18px;
+    margin-bottom: 15px;
+}
+
+
+/* =========================
+   INFORMATION ROW
+   ========================= */
+
+.info-row {
+    padding: 16px 5px;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+
+.label {
+    display: block;
+
+    color: #6b7280;
+
+    font-size: 13px;
+
+    margin-bottom: 5px;
+}
+
+
+.value {
+    display: block;
+
+    font-size: 16px;
+
+    font-weight: 500;
+
+    color: #111827;
+}
+
+
+/* =========================
+   ACCOUNT INFORMATION
+   ========================= */
+
+.account-box {
+    display: grid;
+
+    grid-template-columns: 1fr 1fr;
+
+    gap: 15px;
+}
+
+
+.account-box > div {
+    background: #f8fafc;
+
+    border: 1px solid #e5e7eb;
+
+    border-radius: 8px;
+
+    padding: 18px;
+}
+
+
+.account-title {
+    display: block;
+
+    color: #6b7280;
+
+    font-size: 13px;
+
+    margin-bottom: 7px;
+}
+
+
+.account-value {
+    font-weight: bold;
+
+    color: #1e3a8a;
+}
+
+
+.account-value.active {
+    color: #16a34a;
+}
+
+
+/* =========================
+   BUTTONS
+   ========================= */
+
+.buttons {
+    margin-top: 30px;
+
+    display: flex;
+    justify-content: center;
+}
+
+
+.edit-btn {
+    background: #1e3a8a;
+
+    color: white;
+
+    border: none;
+
+    padding: 12px 28px;
+
+    border-radius: 7px;
+
+    font-size: 15px;
+
+    cursor: pointer;
+}
+
+
+.edit-btn:hover {
+    background: #172554;
+}
+
+
+/* =========================
+   RESPONSIVE
+   ========================= */
+
+@media (max-width: 600px) {
+
+    .container {
+        width: 95%;
+        margin: 20px auto;
+    }
+
+    .profile-card {
+        padding: 20px;
+    }
+
+    .account-box {
+        grid-template-columns: 1fr;
+    }
+
+    .header h1 {
+        font-size: 23px;
+    }
+
+}

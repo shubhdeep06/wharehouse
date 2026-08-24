@@ -7,20 +7,28 @@ if (!$conn) {
 
 $row = [];
 
-// SEARCH PRODUCT
-if (isset($_POST['search'])) {
+if($_SERVER["REQUEST_METHOD"] == "POST"){
 
-    $barcode = $_POST['barcode'];
+    if(isset($_POST['btn_search'])){
 
-    $sql = "SELECT * FROM products WHERE barcode='$barcode'";
-    $result = mysqli_query($conn, $sql);
+        $search = $_POST['search'];
 
-    if (mysqli_num_rows($result) > 0) {
-        $row = mysqli_fetch_assoc($result);
-    } else {
-        echo "<script>alert('Product not found!');</script>";
+        $sql = "SELECT * FROM products
+                WHERE barcode = '$search'
+                OR product_name LIKE '%$search%'";
+
+        $result = mysqli_query($conn, $sql);
+
+        if(mysqli_num_rows($result) > 0){
+
+            $row = mysqli_fetch_assoc($result);
+
+        }else{
+
+            echo "<script>alert('Product not found!');</script>";
+
+        }
     }
-}
 
 
 // UPDATE MRP
@@ -47,6 +55,19 @@ if (isset($_POST['changeMRP'])) {
         die(mysqli_error($conn));
     }
 }
+}
+?>
+<?php
+
+session_start();
+
+if (!isset($_SESSION['user_id'])) {
+
+    header("Location: login.php");
+    exit();
+
+}
+
 ?>
 
 <!DOCTYPE html>
@@ -73,13 +94,13 @@ if (isset($_POST['changeMRP'])) {
 
     <input
         type="text"
-        name="barcode"
-        placeholder="Enter Barcode"
+        name="search"
+        placeholder="Enter name or barcode"
         required>
 
-    <button type="submit" name="search">
-        Search
-    </button>
+   <button type="submit" name="btn_search">
+    Search
+</button>
 
 </form>
 
@@ -102,9 +123,9 @@ if (isset($_POST['changeMRP'])) {
 
         <p><strong>Barcode:</strong> <?php echo $row['barcode']; ?></p>
 
-        <p><strong>Category:</strong> <?php echo $row['category_id']; ?></p>
+        <p><strong>Category:</strong> <?php echo $row['category']; ?></p>
 
-        <p><strong>Supplier:</strong> <?php echo $row['supplier_id']; ?></p>
+        <p><strong>Supplier:</strong> <?php echo $row['supplier']; ?></p>
 
         <p><strong>Purchase Price:</strong> ₹<?php echo $row['purchase_price']; ?></p>
 

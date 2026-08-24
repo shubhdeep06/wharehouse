@@ -1,90 +1,460 @@
-/* ================= RESET ================= */
+/* ================================
+   RESET
+================================ */
 
-*{
-    margin:0;
-    padding:0;
-    box-sizing:border-box;
-    font-family:Arial, Helvetica, sans-serif;
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Segoe UI", Arial, sans-serif;
 }
 
-body{
-    background:#F3F4F6;
+
+/* ================================
+   BODY
+================================ */
+
+body {
+    min-height: 100vh;
+    background: #f1f5f9;
+    color: #1e293b;
 }
 
-/* ================= CONTENT ================= */
 
-.content{
-    padding:30px;
+/* ================================
+   MAIN CONTAINER
+================================ */
+
+.container {
+    width: 94%;
+    max-width: 1250px;
+    margin: 35px auto;
 }
 
-.content h1{
-    font-size:35px;
-    color:#1E3A8A;
-    margin-bottom:25px;
+
+/* ================================
+   PAGE HEADER
+================================ */
+
+.container > h1 {
+    font-size: 32px;
+    font-weight: 700;
+    color: #0f172a;
+    margin-bottom: 25px;
 }
 
-/* ================= SEARCH ================= */
 
-input{
-    width:350px;
-    padding:12px 15px;
-    font-size:16px;
-    border:1px solid #ccc;
-    border-radius:8px;
-    outline:none;
+/* ================================
+   SEARCH SECTION
+================================ */
+
+.search {
+    background: #ffffff;
+    padding: 20px;
+    border-radius: 14px;
+
+    display: flex;
+    gap: 12px;
+
+    box-shadow: 0 4px 15px rgba(15, 23, 42, 0.08);
+
+    margin-bottom: 30px;
 }
 
-input:focus{
-    border-color:#2563EB;
-}
-.search{
-  display: flex;
-  justify-content: center;
-  text-align: center;
-}
-button{
-    padding:12px 20px;
-    margin-left:10px;
-    border:none;
-    border-radius:8px;
-    background:#2563EB;
-    color:white;
-    cursor:pointer;
-    font-size:15px;
-    transition:.3s;
+
+.search input {
+    flex: 1;
+
+    padding: 14px 18px;
+
+    border: 1px solid #cbd5e1;
+    border-radius: 9px;
+
+    font-size: 15px;
+
+    outline: none;
+
+    transition: 0.25s;
 }
 
-button:hover{
-    background:#1D4ED8;
+
+.search input::placeholder {
+    color: #94a3b8;
 }
 
-/* ================= CARDS ================= */
 
-.cards{
-    display:grid;
-    grid-template-columns:repeat(2,1fr);
-    gap:25px;
-    margin-top:40px;
+.search input:focus {
+    border-color: #2563eb;
+
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
 }
 
-.card{
-    background:white;
-    border-radius:12px;
-    padding:35px;
-    text-align:center;
-    box-shadow:0 3px 12px rgba(0,0,0,.12);
-    cursor:pointer;
-    transition:.3s;
-    border-top:6px solid #2563EB;
+
+.search button {
+    padding: 13px 25px;
+
+    border: none;
+    border-radius: 9px;
+
+    background: #2563eb;
+    color: white;
+
+    font-size: 15px;
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition: 0.25s;
 }
 
-.card:hover{
-    transform:translateY(-8px);
-    box-shadow:0 8px 18px rgba(0,0,0,.18);
+
+.search button:hover {
+    background: #1d4ed8;
+    transform: translateY(-1px);
 }
 
-.card p{
-    font-size:20px;
-    font-weight:bold;
-    color:#1F2937;
+
+/* ================================
+   PRODUCT CARD
+================================ */
+
+.product-card {
+    background: #ffffff;
+
+    border-radius: 16px;
+
+    padding: 30px;
+
+    display: grid;
+    grid-template-columns: 280px 1fr;
+
+    gap: 35px;
+
+    box-shadow: 0 5px 20px rgba(15, 23, 42, 0.08);
+
+    margin-bottom: 35px;
+}
+
+
+/* ================================
+   PRODUCT IMAGE
+================================ */
+
+.image {
+    width: 280px;
+    height: 280px;
+
+    background: #f8fafc;
+
+    border: 1px solid #e2e8f0;
+
+    border-radius: 14px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    overflow: hidden;
+}
+
+
+.image img {
+    width: 100%;
+    height: 100%;
+
+    object-fit: contain;
+
+    padding: 15px;
+}
+
+
+/* ================================
+   PRODUCT DETAILS
+================================ */
+
+.details {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+
+.details h2 {
+    font-size: 27px;
+
+    color: #0f172a;
+
+    margin-bottom: 20px;
+}
+
+
+.details p {
+    font-size: 15px;
+
+    color: #475569;
+
+    padding: 11px 0;
+
+    border-bottom: 1px solid #f1f5f9;
+}
+
+
+.details p:last-child {
+    border-bottom: none;
+}
+
+
+.details b {
+    color: #1e293b;
+}
+
+
+/* ================================
+   PRICE HIGHLIGHT
+================================ */
+
+.details p:nth-of-type(4),
+.details p:nth-of-type(5) {
+    font-weight: 600;
+}
+
+
+/* ================================
+   OPERATIONS TITLE
+================================ */
+
+.title {
+    font-size: 23px;
+
+    color: #0f172a;
+
+    margin-bottom: 18px;
+}
+
+
+/* ================================
+   OPERATIONS
+================================ */
+
+.operations {
+    display: grid;
+
+    grid-template-columns: repeat(5, 1fr);
+
+    gap: 18px;
+}
+
+
+/* ================================
+   OPERATION BOX
+================================ */
+
+.box {
+    text-decoration: none;
+
+    background: #ffffff;
+
+    border: 1px solid #e2e8f0;
+
+    border-radius: 14px;
+
+    padding: 25px 15px;
+
+    text-align: center;
+
+    color: #1e293b;
+
+    box-shadow: 0 3px 12px rgba(15, 23, 42, 0.05);
+
+    transition: 0.25s;
+
+    cursor: pointer;
+}
+
+
+.box:hover {
+    transform: translateY(-5px);
+
+    border-color: #2563eb;
+
+    box-shadow: 0 8px 20px rgba(37, 99, 235, 0.12);
+
+    color: #2563eb;
+}
+
+
+/* ================================
+   OPERATION ICON
+================================ */
+
+.icon {
+    width: 55px;
+    height: 55px;
+
+    margin: 0 auto 14px;
+
+    border-radius: 12px;
+
+    background: #eff6ff;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    font-size: 25px;
+
+    transition: 0.25s;
+}
+
+
+.box:hover .icon {
+    background: #dbeafe;
+
+    transform: scale(1.08);
+}
+
+
+/* ================================
+   OPERATION TEXT
+================================ */
+
+.box h3 {
+    font-size: 15px;
+
+    font-weight: 600;
+}
+
+
+/* ================================
+   DIFFERENT OPERATION COLORS
+================================ */
+
+/* Add Product */
+
+.box:nth-child(1) .icon {
+    background: #dcfce7;
+}
+
+
+/* Edit */
+
+.box:nth-child(2) .icon {
+    background: #dbeafe;
+}
+
+
+/* Change MRP */
+
+.box:nth-child(3) .icon {
+    background: #fef3c7;
+}
+
+
+/* Delete */
+
+.box:nth-child(4) .icon {
+    background: #fee2e2;
+}
+
+
+/* Damaged */
+
+.box:nth-child(5) .icon {
+    background: #ffedd5;
+}
+
+
+/* ================================
+   RESPONSIVE
+================================ */
+
+@media (max-width: 1000px) {
+
+    .operations {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+}
+
+
+@media (max-width: 750px) {
+
+    .container {
+        width: 92%;
+        margin: 25px auto;
+    }
+
+
+    .product-card {
+        grid-template-columns: 1fr;
+
+        gap: 25px;
+    }
+
+
+    .image {
+        width: 220px;
+        height: 220px;
+
+        margin: auto;
+    }
+
+
+    .details h2 {
+        text-align: center;
+    }
+
+
+    .operations {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+}
+
+
+@media (max-width: 500px) {
+
+    .container > h1 {
+        font-size: 26px;
+    }
+
+
+    .search {
+        flex-direction: column;
+    }
+
+
+    .search button {
+        width: 100%;
+    }
+
+
+    .product-card {
+        padding: 20px;
+    }
+
+
+    .operations {
+        grid-template-columns: 1fr;
+    }
+
+
+    .box {
+        display: flex;
+
+        align-items: center;
+
+        text-align: left;
+
+        gap: 15px;
+
+        padding: 15px;
+    }
+
+
+    .icon {
+        margin: 0;
+        flex-shrink: 0;
+    }
+
 }

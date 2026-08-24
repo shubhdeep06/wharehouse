@@ -15,16 +15,41 @@ $conn = mysqli_connect("localhost","root","","login");
       $minimum_stock=$_POST['minimum_stock'];
       $description=$_POST['description'];
      $image = $_FILES['image']['name'];
-      $sql= "INSERT INTO products(product_name,barcode, category_id, supplier_id, purchase_price, selling_price, quantity, minimum_stock, description, image)
-VALUES('$product_name',$barcode, $category, $supplier,  $purchase_price,$selling_price, $quantity, $minimum_stock, '$description', '$image')";
+      $sql= "INSERT INTO products(product_name,barcode, category, supplier, purchase_price, selling_price, quantity, minimum_stock, description, image)
+VALUES('$product_name',$barcode, '$category', '$supplier',  $purchase_price,$selling_price, $quantity, $minimum_stock, '$description', '$image')";
     if(mysqli_query($conn,$sql)){
-      echo"succsfully inserted";
+      echo"<script>alert('succesfully inserted')</script>";
     }
     else{
         echo  mysqli_error($conn);
     }
     }
-    mysqli_close($conn);
+   
+    $category_result = mysqli_query($conn, "
+    SELECT category_name
+    FROM categories
+    ORDER BY category_id DESC
+");
+
+$supplier_result = mysqli_query($conn, "
+    SELECT supplier_name
+    FROM suppliers
+    ORDER BY supplier_id DESC
+");
+    
+
+?>
+<?php
+
+session_start();
+
+if (!isset($_SESSION['user_id'])) {
+
+    header("Location: login.php");
+    exit();
+
+}
+
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -48,16 +73,40 @@ VALUES('$product_name',$barcode, $category, $supplier,  $purchase_price,$selling
         <label>Barcode</label>
         <input type="text" name="barcode" placeholder="Enter Barcode" required>
 
-        <select name="category">
-    <option value="1">Cold Drinks</option>
-    <option value="2">Snacks</option>
-    <option value="3">Dairy</option>
+        <select name="category" required>
+
+    <option value="">Select Category</option>
+
+    <?php
+    while ($cat = mysqli_fetch_assoc($category_result)) {
+    ?>
+
+        <option value="<?php echo $cat['category_name']; ?>">
+            <?php echo $cat['category_name']; ?>
+        </option>
+
+    <?php
+    }
+    ?>
+
 </select>
 
-<select name="supplier">
-    <option value="1">Coca-Cola Distributor</option>
-    <option value="2">Pepsi Distributor</option>
-    <option value="3">Local Supplier</option>
+<select name="supplier" required>
+
+    <option value="">Select Supplier</option>
+
+    <?php
+    while ($sup = mysqli_fetch_assoc($supplier_result)) {
+    ?>
+
+        <option value="<?php echo $sup['supplier_name']; ?>">
+            <?php echo $sup['supplier_name']; ?>
+        </option>
+
+    <?php
+    }
+    ?>
+
 </select>
 
         <label>Purchase Price (₹)</label>

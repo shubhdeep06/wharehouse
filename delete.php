@@ -7,10 +7,13 @@ if(!$conn){
 
 
 if($_SERVER["REQUEST_METHOD"]=="POST"){
+     if(isset($_POST['submit'])){
 
-    $barcode = $_POST['barcode'];
+   $search = $_POST['search'];
 
-    $sql = "SELECT * FROM products WHERE barcode='$barcode'";
+    $sql = "SELECT * FROM products
+        WHERE barcode = '$search'
+        OR product_name LIKE '%$search%'";
 
     $result = mysqli_query($conn,$sql);
 
@@ -21,23 +24,46 @@ if($_SERVER["REQUEST_METHOD"]=="POST"){
         // Display product details here
 
     }else{
-        echo "Product not found.";
+        echo "<script> alert('product not found')</script>";
     }
+}
+   if(isset($_POST['delete'])){
 
-    if(isset($_POST['delete'])){
-    // $barcode =$_POST['barcode'];
-    $sql="DELETE FROM products WHERE barcode = '$barcode'";
-    
-    if(mysqli_query($conn,$sql)){
-        echo"deleted succesfully";
+    $barcode = $_POST['barcode'];
 
-    }
-    else{
+    // First delete damaged records
+    $damage_sql = "DELETE FROM damaged_products
+                   WHERE barcode = '$barcode'";
+
+    mysqli_query($conn, $damage_sql);
+
+    // Then delete product
+    $product_sql = "DELETE FROM products
+                    WHERE barcode = '$barcode'";
+
+    if(mysqli_query($conn, $product_sql)){
+
+        echo "Product Deleted Successfully";
+
+    }else{
+
         echo mysqli_error($conn);
-    } 
-     }
+    }
+}
 
 }
+?>
+<?php
+
+session_start();
+
+if (!isset($_SESSION['user_id'])) {
+
+    header("Location: login.php");
+    exit();
+
+}
+
 ?>
 
 <!DOCTYPE html>
@@ -53,9 +79,15 @@ if($_SERVER["REQUEST_METHOD"]=="POST"){
 
 <div class="container">
 
-    <!-- <form action="delete.php" method="POST">
-        ...
-    </form> -->
+    <form action="delete.php" method="POST">
+        <input type="text"
+        name="search"
+        placeholder="enter the product name or barcode">
+        <button type="submit"
+        name="submit">
+        submit
+</button>
+    </form>
 
     <?php if(isset($row)){ ?>
     <div class="product-card">
@@ -70,8 +102,8 @@ if($_SERVER["REQUEST_METHOD"]=="POST"){
 
             <p><strong>Product Name:</strong> <?php echo $row['product_name']; ?></p>
             <p><strong>Barcode:</strong> <?php echo $row['barcode']; ?></p>
-            <p><strong>Category:</strong> <?php echo $row['category_id']; ?></p>
-            <p><strong>Supplier:</strong> <?php echo $row['supplier_id']; ?></p>
+            <p><strong>Category:</strong> <?php echo $row['category']; ?></p>
+            <p><strong>Supplier:</strong> <?php echo $row['supplier']; ?></p>
             <p><strong>Purchase Price:</strong> ₹<?php echo $row['purchase_price']; ?></p>
             <p><strong>Selling Price:</strong> ₹<?php echo $row['selling_price']; ?></p>
             <p><strong>Quantity:</strong> <?php echo $row['quantity']; ?></p>
@@ -81,8 +113,8 @@ if($_SERVER["REQUEST_METHOD"]=="POST"){
             <form action="delete.php" method="POST">
 
     <input type="hidden"
-           name="barcode"
-           value="<?php echo $row['barcode']; ?>">
+       name="barcode"
+       value="<?php echo $row['barcode']; ?>">
 
     <button type="submit" name="delete">
         Delete Product
