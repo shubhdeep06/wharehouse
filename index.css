@@ -1,95 +1,153 @@
-/* Reset */
 * {
+    box-sizing: border-box;
     margin: 0;
     padding: 0;
-    box-sizing: border-box;
-    font-family: Arial, Helvetica, sans-serif;
 }
 
-/* Body */
 body {
-    background: linear-gradient(135deg, #4facfe, #00f2fe);
-    height: 100vh;
+    font-family: Arial, sans-serif;
+    background: #f4f6fa;
+
+    min-height: 100vh;
+
     display: flex;
     justify-content: center;
     align-items: center;
+
+    padding: 30px;
 }
 
-/* Login Box */
+
+/* MAIN FORM CONTAINER */
+
 .main {
-    width: 380px;
-    background: #fff;
-    padding: 35px;
-    border-radius: 15px;
-    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+    width: 100%;
+    max-width: 600px;
+
+    background: white;
+
+    padding: 35px 40px;
+
+    border-radius: 12px;
+
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.12);
 }
 
-/* Heading */
+
+/* HEADING */
+
 .main h2 {
     text-align: center;
-    margin-bottom: 25px;
-    color: #333;
-    text-transform: uppercase;
-    letter-spacing: 1px;
-}
 
-/* Form */
-form {
-    display: flex;
-    flex-direction: column;
-    
-}
+    color: #1e3a8a;
 
-/* Input Fields */
-input {
-    width: 100%;
-    padding: 12px 15px;
+    font-size: 32px;
+
     margin-bottom: 30px;
-    border: 1px solid #ccc;
-    border-radius: 8px;
-    font-size: 16px;
-    outline: none;
-    transition: 0.3s;
-    
 }
 
-/* Input Focus */
-input:focus {
-    border-color: #4facfe;
-    box-shadow: 0 0 8px rgba(79, 172, 254, 0.4);
+
+/* FORM */
+
+.main form {
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 15px;
 }
 
-/* Submit Button */
-.subbtn {
+
+/* INPUTS */
+
+.main input,
+.main select {
     width: 100%;
-    padding: 12px;
-    background: #4facfe;
-    color: white;
-    border: none;
+
+    padding: 14px;
+
+    border: 1px solid #ccc;
+
     border-radius: 8px;
+
+    font-size: 16px;
+
+    outline: none;
+}
+
+
+.main input:focus,
+.main select:focus {
+    border-color: #2563eb;
+
+    box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.1);
+}
+
+
+/* IMAGE LABEL */
+
+.image-label {
+    font-size: 16px;
+
+    font-weight: bold;
+
+    margin-top: 5px;
+}
+
+
+/* FILE INPUT */
+
+.main input[type="file"] {
+    padding: 10px;
+
+    background: #f8f9fa;
+}
+
+
+/* BUTTON */
+
+.main button {
+    width: 100%;
+
+    padding: 14px;
+
+    margin-top: 10px;
+
+    background: #2563eb;
+
+    color: white;
+
+    border: none;
+
+    border-radius: 8px;
+
     font-size: 17px;
+
+    font-weight: bold;
+
     cursor: pointer;
-    transition: 0.3s;
 }
 
-/* Hover Effect */
-.subbtn:hover {
-    background: #008cff;
-    transform: translateY(-2px);
+
+.main button:hover {
+    background: #1d4ed8;
 }
 
-/* Button Click Effect */
-.subbtn:active {
-    transform: scale(0.98);
-}
 
-/* Responsive */
-@media (max-width: 450px) {
-    .main {
-        width: 90%;
-        padding: 25px;
+/* MOBILE */
+
+@media (max-width: 600px) {
+
+    body {
+        padding: 15px;
     }
-}
-select{
-    padding-bottom: 10px;
+
+    .main {
+        padding: 25px 20px;
+    }
+
+    .main h2 {
+        font-size: 26px;
+    }
+
 }

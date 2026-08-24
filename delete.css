@@ -1,165 +1,153 @@
-/*================ GOOGLE FONT ================*/
-@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
-
-/*================ RESET ================*/
-
 *{
     margin:0;
     padding:0;
     box-sizing:border-box;
-    font-family:'Poppins',sans-serif;
+    font-family:Segoe UI,sans-serif;
 }
 
 body{
-    background:#EEF2F7;
+    background:#172033;
     min-height:100vh;
-    display:flex;
-    justify-content:center;
-    align-items:center;
     padding:40px;
 }
 
-/*================ MAIN CONTAINER ================*/
-
 .container{
-    width:100%;
     max-width:900px;
+    margin:auto;
 }
 
-/*================ PRODUCT CARD ================*/
+
+/* SEARCH BOX */
+
+.container > form{
+    background:white;
+    padding:25px;
+    border-radius:15px;
+    display:flex;
+    gap:12px;
+    box-shadow:0 10px 25px rgba(0,0,0,.25);
+    margin-bottom:30px;
+}
+
+.container > form input{
+    flex:1;
+    padding:14px;
+    border:1px solid #ccc;
+    border-radius:8px;
+    font-size:16px;
+}
+
+.container > form input:focus{
+    outline:none;
+    border-color:#2563eb;
+}
+
+.container > form button{
+    padding:14px 25px;
+    border:none;
+    border-radius:8px;
+    background:#2563eb;
+    color:white;
+    font-size:16px;
+    cursor:pointer;
+}
+
+.container > form button:hover{
+    background:#1e40af;
+}
+
+
+/* PRODUCT CARD */
 
 .product-card{
-
-    background:#ffffff;
+    background:white;
+    padding:30px;
     border-radius:18px;
     display:flex;
-    gap:40px;
-    padding:35px;
-    box-shadow:0 12px 30px rgba(0,0,0,.12);
-    transition:.3s;
+    gap:35px;
+    box-shadow:0 10px 30px rgba(0,0,0,.25);
 }
 
-.product-card:hover{
-    transform:translateY(-4px);
-}
 
-/*================ IMAGE ================*/
+/* IMAGE */
 
 .product-image{
-    width:220px;
+    width:250px;
     display:flex;
     justify-content:center;
-    align-items:center;
+    align-items:flex-start;
 }
 
 .product-image img{
-
-    width:180px;
-    height:200px;
-    object-fit:contain;
-    border-radius:15px;
+    width:220px;
+    height:220px;
+    object-fit:cover;
+    border-radius:12px;
     border:1px solid #ddd;
-    background:#fafafa;
-    padding:15px;
 }
 
-/*================ DETAILS ================*/
+
+/* DETAILS */
 
 .product-details{
     flex:1;
 }
 
 .product-details h2{
-
-    color:#1E3A8A;
+    color:#1e40af;
     margin-bottom:20px;
-    font-size:28px;
-    border-bottom:3px solid #2563EB;
+    border-bottom:2px solid #2563eb;
     padding-bottom:10px;
 }
 
 .product-details p{
-
     margin:12px 0;
-    font-size:17px;
+    font-size:16px;
     color:#444;
 }
 
-.product-details strong{
 
-    color:#111827;
-    display:inline-block;
-    width:160px;
-}
-
-/*================ DELETE FORM ================*/
+/* DELETE BUTTON */
 
 .product-details form{
-
-    margin-top:30px;
-    display:flex;
-    gap:15px;
+    margin-top:25px;
 }
 
-/*================ BUTTONS ================*/
-
-button{
-
+.product-details form button{
+    width:100%;
+    padding:13px;
     border:none;
-    cursor:pointer;
-    border-radius:10px;
-    padding:13px 25px;
-    font-size:16px;
-    font-weight:600;
-    transition:.3s;
-}
-
-button[name="delete"]{
-
-    background:#EF4444;
-    color:#fff;
-}
-
-button[name="delete"]:hover{
-
-    background:#DC2626;
-    transform:scale(1.05);
-}
-
-.cancel-btn{
-
-    background:#6B7280;
+    border-radius:8px;
+    background:#dc2626;
     color:white;
+    font-size:16px;
+    font-weight:bold;
+    cursor:pointer;
 }
 
-.cancel-btn:hover{
-
-    background:#4B5563;
+.product-details form button:hover{
+    background:#b91c1c;
 }
 
-/*================ RESPONSIVE ================*/
 
-@media(max-width:768px){
+/* MOBILE */
+
+@media(max-width:700px){
+
+    body{
+        padding:20px;
+    }
+
+    .container > form{
+        flex-direction:column;
+    }
 
     .product-card{
-
         flex-direction:column;
-        text-align:center;
     }
 
     .product-image{
-
         width:100%;
-    }
-
-    .product-details strong{
-
-        width:auto;
-    }
-
-    .product-details form{
-
-        justify-content:center;
     }
 
 }
